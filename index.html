@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de cadastro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header> 
+        <h1>Formulário Responsivo</h1>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('register')">Cadastro</button>
+        </div>
+
+        <!-- Formulário de Cadastro -->
+        <div id="register" class="tab-content active">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername"><h4>Nome de Usuário:</h4></label>
+                    <input type="text" id="regUsername" required minlength="3" maxlength="20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword"><h4>Senha:</h4></label>
+                    <input type="password" id="regPassword" required minlength="8">
+                    <div class="password-requirements">
+                        <div class="requirement invalid" id="reqLength">Mínimo 8 caracteres</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="start"><h4>Sua data de nascimento:</h4></label>
+                    <input type="date" id="start" name="trip-start" min="1980-01-01" max="2010-12-31">
+                </div>
+                
+                <div class="form-group">
+                    <h5>Estado:</h5>
+                    <select id="estado" name="estado">
+                        <option value="">Selecione seu estado</option>
+                        <option value="AC">Acre</option>
+                        <option value="AL">Alagoas</option>
+                        <option value="AP">Amapá</option>
+                        <option value="AM">Amazonas</option>
+                        <option value="BA">Bahia</option>
+                        <option value="CE">Ceará</option>
+                        <option value="DF">Distrito Federal</option>
+                        <option value="ES">Espírito Santo</option>
+                        <option value="GO">Goiás</option>
+                        <option value="MA">Maranhão</option>
+                        <option value="MT">Mato Grosso</option>
+                        <option value="MS">Mato Grosso do Sul</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="PA">Pará</option>
+                        <option value="PB">Paraíba</option>
+                        <option value="PR">Paraná</option>
+                        <option value="PE">Pernambuco</option>
+                        <option value="PI">Piauí</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="RN">Rio Grande do Norte</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                        <option value="RO">Rondônia</option>
+                        <option value="RR">Roraima</option>
+                        <option value="SC">Santa Catarina</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="SE">Sergipe</option>
+                        <option value="TO">Tocantins</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <h5>Gênero:</h5>
+                    <label>
+                        <input type="radio" name="genero" value="masculino"> Masculino
+                    </label>
+                    <label>
+                        <input type="radio" name="genero" value="feminino"> Feminino
+                    </label>
+                    <label>
+                        <input type="radio" name="genero" value="outro"> Outro
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <h3>Selecione suas Áreas de Interesse</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="interesses" value="html">
+                            <span class="checkmark"></span> HTML
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="interesses" value="css">
+                            <span class="checkmark"></span> CSS
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="interesses" value="javascript">
+                            <span class="checkmark"></span> JavaScript
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="interesses" value="design">
+                            <span class="checkmark"></span> Design
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="formMessage" class="message" style="display: none;"></div>
+                
+                <button type="submit" class="btn btn-primary" id="finalizarBtn" disabled>
+                    Finalizar Cadastro
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
